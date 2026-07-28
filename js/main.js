@@ -136,6 +136,20 @@ const initRankingSlider = () => {
     });
 };
 
+const initFavoriteButtons = () => {
+    const buttons = document.querySelectorAll('.con1 .card-actions button:nth-child(2)');
+
+    buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', 'false');
+
+        button.addEventListener('click', () => {
+            const isPressed = button.getAttribute('aria-pressed') === 'true';
+
+            button.setAttribute('aria-pressed', String(!isPressed));
+        });
+    });
+};
+
 const initTopButton = () => {
     const topButton = document.querySelector('#footer .top-button');
     const hero = document.querySelector('#hero');
@@ -183,5 +197,6 @@ const initTopButton = () => {
     initPromotionSlider();
     initLiveSlider();
     initRankingSlider();
+    initFavoriteButtons();
     initTopButton();
 })();

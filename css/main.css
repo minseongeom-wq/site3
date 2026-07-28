@@ -326,11 +326,28 @@ button {
 }
 
 .main .con1 .card-actions button {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
+}
+
+.main .con1 .card-actions button[aria-pressed='true'] img {
+    opacity: 0;
+}
+
+.main .con1 .card-actions button[aria-pressed='true']::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    background-color: #ff0000;
+    content: '';
+    transform: translate(-50%, -50%);
+    mask: url('../images/icon-heart.svg') center / 24px 24px no-repeat;
 }
 
 .main .con1 .card-actions img {
